@@ -37,13 +37,13 @@ function universityCard(u,ids){
   <h2>${u[1]}</h2><p>${u[2]}</p>
   <strong>${[...new Set(ids.map(i=>people[i][2]))].join(' · ')}</strong>
   <p>${ids.map(i=>people[i][1]).join(' · ')}</p>
-  <a class=go href="#university/${u[0]}">View faculty →</a></article>`
+  <small>${ids.filter(listed).length} with PhD ads · ${ids.filter(i=>recruitment(i).status==="graduate").length} recruiting generally</small><br><a class=go href="#university/${u[0]}">View faculty →</a></article>`
 }
 function facultyCard(i){
   const [k,name,topicName,focus]=people[i],u=school(i)
   return `<article><div class=row><b>${topicName} · QS #${u[3]}</b>${star(i)}</div>
   <h2>${name}</h2><small>${u[1]}</small><hr><em>${routes[k][2]}</em>
-  <strong>${focus}</strong>${match(i)}
+  ${hiringBadge(i)}<strong>${focus}</strong>${match(i)}
   <a class=go href="#professor/${slug(i)}">View PhD match →</a></article>`
 }
 function profile(i){
@@ -52,7 +52,7 @@ function profile(i){
   return `<article><div class=row><b>${t} research</b>${star(i)}</div>
   <h2>${focus}</h2>${match(i)}<h3>Suggested research pitch</h3><p>${pitch}</p>
   <a target=_blank href="${url}">Faculty research ↗</a></article>
-  <article><h3>${program}</h3><em>${path}</em><p>${rules}</p>
+  <article>${hiringPanel(i)}<h3>${program}</h3><em>${path}</em><p>${rules}</p>
   <strong>Fall deadline · ${date||'Confirm with department'}</strong>
   <a target=_blank href="${src}">${[10,11].includes(k)?'Lab contact':'PhD requirements'} ↗</a>
   ${k===8?'<a target=_blank href="https://www.concordia.ca/academics/graduate/physics-phd.html">Deadline source ↗</a>':''}
@@ -83,17 +83,19 @@ function render(){
   if(detail){drawTimeline(facultyEvents([i]),"PhD deadline");list.innerHTML=profile(i);return}
   const ids=people.map((_,n)=>n).filter(n=>{
     const [k,name,t,f,a]=people[n]
-    return (dept===null||k===dept)&&(!degree.value||(degree.value==="direct"?routes[k][2]==="Direct entry":routes[k][2]!=="Verify route"))&&(!u||school(n)===u)&&(page!=='saved'||has(name))&&(!route.value||route.value===routes[k][2])&&(!topic.value||topic.value===t)&&
+    return hiringMatch(n)&&(dept===null||k===dept)&&(!degree.value||(degree.value==="direct"?routes[k][2]==="Direct entry":routes[k][2]!=="Verify route"))&&(!u||school(n)===u)&&(page!=='saved'||has(name))&&(!route.value||route.value===routes[k][2])&&(!topic.value||topic.value===t)&&
       [name,t,f,a,connections[n],routes[k][1],...school(n).slice(1,3)].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
   })
   drawTimeline(facultyEvents(ids),"PhD deadline")
   const groups=schools.filter(x=>ids.some(n=>school(n)===x)).sort((a,b)=>parseInt(a[3])-parseInt(b[3]))
   statusLine.textContent=directory?groups.length+' universities · QS World 2027':ids.length+' faculty matches · Ordered by research fit'
-  if(degree.value==="PhD")statusLine.textContent+=" ? Documented PhD routes including transfers and master?s prerequisites"
+  if(degree.value==="PhD")statusLine.textContent+=" · Includes transfer and prior graduate degree routes"
+  statusLine.textContent+=" · Recruitment checked 20 Dec 2026 · Confirm 2027 availability"
   list.innerHTML=directory?groups.map(x=>universityCard(x,ids.filter(n=>school(n)===x))).join(''):ids.map(facultyCard).join('')
   if(!ids.length)list.textContent=page==='saved'?'No saved matches here. Clear filters or star a professor.':'No matches. Try clearing the search or filters.'
 }
 saved.onclick=()=>location.hash='saved'
-for(const e of [query,degree,route,topic])e.oninput=render
-window.onhashchange=()=>{query.value=degree.value=route.value=topic.value='';render();scrollTo(0,0)}
+for(const e of [query,degree,route,topic,recruitmentFilter])e.oninput=render
+window.onhashchange=()=>{query.value=degree.value=route.value=topic.value='';recruitmentFilter.value=location.hash==='#professors/listed'?'listed':'';render();scrollTo(0,0)}
+if(location.hash==='#professors/listed')recruitmentFilter.value='listed'
 render()
