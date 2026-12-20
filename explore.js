@@ -63,7 +63,8 @@ function render(){
   const [page,id]=(location.hash.slice(1)||'universities').split('/')
   const i=people.findIndex((_,n)=>slug(n)===id)
   const detail=page==='professor'&&i>=0
-  const u=detail?school(i):schools.find(x=>page==='university'&&x[0]===id)
+  const dept=page==="department"&&/^\d+$/.test(id)&&routes[id]?Number(id):null
+  const u=detail?school(i):dept!==null?schools.find(x=>x[0]===routes[dept][0]):schools.find(x=>page==='university'&&x[0]===id)
   const directory=page==='universities'
   tabs.forEach((el,n)=>{
     if(n===(page==='saved'?2:directory||page==='university'?0:1))el.setAttribute('aria-current','page')
@@ -72,25 +73,27 @@ function render(){
   saved.textContent='★ Saved · '+people.filter(p=>has(p[1])).length
   filters.hidden=detail
   document.querySelector('details').hidden=detail
-  const title=detail?people[i][1]:u?u[1]:directory?'Universities':page==='saved'?'Saved faculty':'PhD supervisor matches'
+  const title=dept!==null?routes[dept][1]+" PhD":detail?people[i][1]:u?u[1]:directory?'Universities':page==='saved'?'Saved faculty':'PhD supervisor matches'
   document.title=title+' • Lab Scout'
   document.querySelector('h1').textContent=title
   document.querySelector('section div').lastChild.textContent=u?u[1]+' · '+u[2]+' · QS #'+u[3]:'17 faculty leads · 10 universities · QS World 2027'
-  crumb.innerHTML=u?'<a href="#universities">← Universities</a>'+(detail?'<a href="#university/'+u[0]+'">'+u[1]+'</a>':''):''
+  crumb.innerHTML=u?'<a href="#universities">← Universities</a>'+(detail||dept!==null?'<a href="#university/'+u[0]+'">'+u[1]+'</a>':''):''
   list.classList.toggle('profile',detail)
   statusLine.hidden=detail
-  if(detail){list.innerHTML=profile(i);return}
+  if(detail){drawTimeline(facultyEvents([i]),"PhD deadline");list.innerHTML=profile(i);return}
   const ids=people.map((_,n)=>n).filter(n=>{
     const [k,name,t,f,a]=people[n]
-    return (!u||school(n)===u)&&(page!=='saved'||has(name))&&(!route.value||route.value===routes[k][2])&&(!topic.value||topic.value===t)&&
+    return (dept===null||k===dept)&&(!degree.value||(degree.value==="direct"?routes[k][2]==="Direct entry":routes[k][2]!=="Verify route"))&&(!u||school(n)===u)&&(page!=='saved'||has(name))&&(!route.value||route.value===routes[k][2])&&(!topic.value||topic.value===t)&&
       [name,t,f,a,connections[n],routes[k][1],...school(n).slice(1,3)].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
   })
+  drawTimeline(facultyEvents(ids),"PhD deadline")
   const groups=schools.filter(x=>ids.some(n=>school(n)===x)).sort((a,b)=>parseInt(a[3])-parseInt(b[3]))
   statusLine.textContent=directory?groups.length+' universities · QS World 2027':ids.length+' faculty matches · Ordered by research fit'
+  if(degree.value==="PhD")statusLine.textContent+=" ? Documented PhD routes including transfers and master?s prerequisites"
   list.innerHTML=directory?groups.map(x=>universityCard(x,ids.filter(n=>school(n)===x))).join(''):ids.map(facultyCard).join('')
   if(!ids.length)list.textContent=page==='saved'?'No saved matches here. Clear filters or star a professor.':'No matches. Try clearing the search or filters.'
 }
 saved.onclick=()=>location.hash='saved'
-for(const e of [query,route,topic])e.oninput=render
-window.onhashchange=()=>{query.value=route.value=topic.value='';render();scrollTo(0,0)}
+for(const e of [query,degree,route,topic])e.oninput=render
+window.onhashchange=()=>{query.value=degree.value=route.value=topic.value='';render();scrollTo(0,0)}
 render()

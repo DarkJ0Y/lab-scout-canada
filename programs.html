@@ -12,7 +12,7 @@
 <section><svg viewBox="0 0 550 200" preserveAspectRatio="xMaxYMax slice" aria-hidden=true><circle cx="413" cy="86" r="59" fill="#e4fb99"/><path fill="#559b89" d="M0 205L206 62 257 103 318 28 420 135 490 80 570 160V205"/><path fill="#d7f3e4" d="M269 88L318 28 377 90 325 62 317 79 306 64Z"/><path fill="#23756b" d="M0 205L181 105 317 167 512 58 560 95V210"/><path fill="#092f32" d="M0 205L210 148 332 187 550 109V205"/></svg><div><small>CANADA　 /　 2027 INTAKE</small><h1>Graduate explorer</h1>International deadlines · 10 universities · QS World 2027</div></section>
 <nav><input id=query type=search placeholder="Search schools, faculty or topics…" aria-label=Search><select id=route aria-label=Degree><option value="">All degrees</option><option>MASc</option><option>MSc</option><option>PhD</option></select><select id=term aria-label=Intake><option value="">All intakes</option><option>Fall</option><option>Summer</option><option>May</option></select><select id=sorter aria-label=Sort><option>Nearest deadline</option><option>Best QS rank</option></select></nav>
 <main id=list></main><footer>Reviewed 20 Dec 2026 · Annual dates are projected into 2027. Confirm cutoffs with each department. Stars and checklist items stay in this browser.</footer>
-<dialog id=panel></dialog><script src=data.js></script><script>
+<dialog id=panel></dialog><link rel=stylesheet href="timeline.css"><script src="timeline.js"></script><script src=data.js></script><script>
 let only=false
 const has=k=>localStorage.getItem('scout-'+k)==='1'
 function toggle(k){localStorage.setItem('scout-'+k,has(k)?'0':'1');render()}
@@ -25,6 +25,7 @@ function render(){
  saved.textContent='★ Programs · '+schools.filter(x=>has(x[0])).length
  saved.classList.toggle('active',only)
  let rows=schools.filter(x=>(!only||has(x[0]))&&x[5].includes(route.value)&&x[6].includes(term.value)&&x.slice(0,10).join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))
+ drawTimeline(programEvents(rows),'Program deadline')
  if(sorter.selectedIndex)rows.sort((a,b)=>parseInt(a[3])-parseInt(b[3]))
  list.innerHTML=rows.map(x=>{
  let [id,n,c,q,d,r,t,f,s]=x

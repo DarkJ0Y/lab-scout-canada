@@ -1,0 +1,18 @@
+﻿#timeline{margin:16px 0;background:white;border:1px solid #dde5de;border-radius:18px;padding:16px 20px 8px;color:#173f40}
+#timeline .row{flex-wrap:wrap}
+#timeline small{color:#096c63}
+#timeline p{font-size:13px;margin:4px 0 8px}
+#timeline .scroll{overflow-x:auto;padding:0 80px}
+#timeline .axis{position:relative;min-width:730px}
+.axis>*{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:12px}
+.axis .line{bottom:36px;height:6px;background:linear-gradient(90deg,#6acbaa,#efce73,#ed9477);border-radius:6px;width:100%;transform:none}
+.axis .month{bottom:6px;color:#426064}
+.axis .month:before{content:"";display:block;width:1px;height:7px;background:#a2b7ae;margin:0 auto 2px}
+.axis .pin{border:1px solid #138378;border-radius:16px;padding:4px 8px;z-index:2;font-weight:600}
+.axis i{bottom:39px;width:1px;background:#a5bab1}
+.axis .point{bottom:33px;width:12px;height:12px;background:#08756b;border:2px solid #08756b;border-radius:50%}
+.axis .estimate{border-style:dashed;background:white}
+.axis .estimate:hover{background:#e1f6ed}
+.axis .today{bottom:47px;color:white;background:#113738;padding:1px 7px;border-radius:9px;font-weight:600}
+.axis .today:after{content:"";position:absolute;top:100%;height:16px;width:2px;left:50%;background:#113738}
+@media(max-width:900px){#timeline .scroll:after{content:"";display:block;width:810px;height:1px}#timeline p:after{content:" · Swipe for dates →"}}
