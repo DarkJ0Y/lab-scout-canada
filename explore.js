@@ -15,7 +15,10 @@
   "Your OpenCLIP and image classification experience could transfer to medical image analysis with limited labels. Medical datasets would be a new domain.",
   "Your EEG feature engineering overlaps with biological signal analysis. Cognitive task modelling changes the target from images to behavior.",
   "Your speech and multimodal learning experience could support health data modelling. Demonstrate what signal fusion adds over speech alone.",
-  "Your EEG experience offers a starting point for modelling brain responses to sound. Auditory physiology is a further specialization."
+  "Your EEG experience offers a starting point for modelling brain responses to sound. Auditory physiology is a further specialization.",
+  "Your EEG-to-video thesis and visual decoding research connect directly to computational models of brain activity. Lead with the thesis and show subject-independent validation.",
+  "Your speech and multimodal modelling experience offers a way into healthcare AI. Explain how you would test for bias and interpret the contribution of each modality.",
+  "Your drone tracking, wireless communications and embedded deployment experience could support network-aware inference. This is an adjacent systems match."
 ]
 const tabs = document.querySelectorAll('.tabs a')
 const filters = document.querySelector('nav:not(.tabs)')
@@ -43,7 +46,7 @@ function facultyCard(i){
   const [k,name,topicName,focus]=people[i],u=school(i)
   return `<article><div class=row><b>${topicName} · QS #${u[3]}</b>${star(i)}</div>
   <h2>${name}</h2><small>${u[1]}</small><hr><em>${routes[k][2]}</em>
-  ${hiringBadge(i)}<strong>${focus}</strong>${match(i)}
+  ${screening(k,false)}${hiringBadge(i)}<strong>${focus}</strong>${match(i)}
   <a class=go href="#professor/${slug(i)}">View PhD match →</a></article>`
 }
 function profile(i){
@@ -52,7 +55,7 @@ function profile(i){
   return `<article><div class=row><b>${t} research</b>${star(i)}</div>
   <h2>${focus}</h2>${match(i)}<h3>Suggested research pitch</h3><p>${pitch}</p>
   <a target=_blank href="${url}">Faculty research ↗</a></article>
-  <article>${hiringPanel(i)}<h3>${program}</h3><em>${path}</em><p>${rules}</p>
+  <article>${screening(k,true)}${hiringPanel(i)}<h3>${program}</h3><em>${path}</em><p>${rules}</p>
   <strong>Fall deadline · ${date||'Confirm with department'}</strong>
   <a target=_blank href="${src}">${[10,11].includes(k)?'Lab contact':'PhD requirements'} ↗</a>
   ${k===8?'<a target=_blank href="https://www.concordia.ca/academics/graduate/physics-phd.html">Deadline source ↗</a>':''}
@@ -67,30 +70,35 @@ function render(){
   const u=detail?school(i):dept!==null?schools.find(x=>x[0]===routes[dept][0]):schools.find(x=>page==='university'&&x[0]===id)
   const directory=page==='universities'
   tabs.forEach((el,n)=>{
-    if(n===(page==='saved'?2:directory||page==='university'?0:1))el.setAttribute('aria-current','page')
+    if(n===(page==="direct"?2:page==="saved"?3:directory||page==='university'?0:1))el.setAttribute('aria-current','page')
     else el.removeAttribute('aria-current')
   })
   saved.textContent='★ Saved · '+people.filter(p=>has(p[1])).length
   filters.hidden=detail
   document.querySelector('details').hidden=detail
-  const title=dept!==null?routes[dept][1]+" PhD":detail?people[i][1]:u?u[1]:directory?'Universities':page==='saved'?'Saved faculty':'PhD supervisor matches'
+  const title=page==="direct"?"BSc to PhD shortlist":dept!==null?routes[dept][1]+" PhD":detail?people[i][1]:u?u[1]:directory?'Universities':page==='saved'?'Saved faculty':'PhD supervisor matches'
   document.title=title+' • Lab Scout'
   document.querySelector('h1').textContent=title
-  document.querySelector('section div').lastChild.textContent=u?u[1]+' · '+u[2]+' · QS #'+u[3]:'17 faculty leads · 10 universities · QS World 2027'
+  document.querySelector('section div').lastChild.textContent=u?u[1]+' · '+u[2]+' · QS #'+u[3]:'20 faculty leads · 11 universities · QS World 2027'
   crumb.innerHTML=u?'<a href="#universities">← Universities</a>'+(detail||dept!==null?'<a href="#university/'+u[0]+'">'+u[1]+'</a>':''):''
   list.classList.toggle('profile',detail)
   statusLine.hidden=detail
   if(detail){drawTimeline(facultyEvents([i]),"PhD deadline");list.innerHTML=profile(i);return}
   const ids=people.map((_,n)=>n).filter(n=>{
     const [k,name,t,f,a]=people[n]
-    return hiringMatch(n)&&(dept===null||k===dept)&&(!degree.value||(degree.value==="direct"?routes[k][2]==="Direct entry":routes[k][2]!=="Verify route"))&&(!u||school(n)===u)&&(page!=='saved'||has(name))&&(!route.value||route.value===routes[k][2])&&(!topic.value||topic.value===t)&&
+    return (page!=="direct"||priority.includes(k))&&hiringMatch(n)&&(dept===null||k===dept)&&(!degree.value||(degree.value==="direct"?priority.includes(k):routes[k][2]!=="Verify route"))&&(!u||school(n)===u)&&(page!=='saved'||has(name))&&(!route.value||route.value===routes[k][2])&&(!topic.value||topic.value===t)&&
       [name,t,f,a,connections[n],routes[k][1],...school(n).slice(1,3)].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
   })
+  if(page==="direct"){
+    ids.sort((a,b)=>priority.indexOf(people[a][0])-priority.indexOf(people[b][0]))
+    crumb.innerHTML='<div class="match"><strong>After a four-year BSc · 21 Dec 2026</strong><p>Start with Dalhousie. Waterloo and Manitoba are reaches. All three meet the English screen for this profile. Each needs academic review before you pay. Graduation alone does not waive a master’s requirement.</p><a href="#professor/ryan-d-arcy">Why SFU is excluded</a><a href="#professor/jun-chen">McMaster entry rules</a><a href="#professor/boyu-wang">Western entry rules</a></div>'
+  }
   drawTimeline(facultyEvents(ids),"PhD deadline")
   const groups=schools.filter(x=>ids.some(n=>school(n)===x)).sort((a,b)=>parseInt(a[3])-parseInt(b[3]))
   statusLine.textContent=directory?groups.length+' universities · QS World 2027':ids.length+' faculty matches · Ordered by research fit'
+  if(page==="direct")statusLine.textContent=ids.length+" faculty leads · Ordered by entry route"
   if(degree.value==="PhD")statusLine.textContent+=" · Includes transfer and prior graduate degree routes"
-  statusLine.textContent+=" · Recruitment checked 20 Dec 2026 · Confirm 2027 availability"
+  statusLine.textContent+=" · Recruitment checked 20–21 Dec 2026 · Confirm 2027 availability"
   list.innerHTML=directory?groups.map(x=>universityCard(x,ids.filter(n=>school(n)===x))).join(''):ids.map(facultyCard).join('')
   if(!ids.length)list.textContent=page==='saved'?'No saved matches here. Clear filters or star a professor.':'No matches. Try clearing the search or filters.'
 }

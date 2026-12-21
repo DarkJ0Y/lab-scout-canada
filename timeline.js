@@ -52,7 +52,7 @@ function drawTimeline(events,label){
 }
 function programEvents(rows){
   return rows.map(([id,name,,rank,date,program])=>({
-    name:shortName(name),date:Date.parse(date),program,approx:!['uwo','sfu'].includes(id),open:()=>details(id)
+    name:shortName(name),date:Date.parse(date),program,approx:!['uwo','sfu','dal'].includes(id),open:()=>details(id)
   }))
 }
 function shortName(name){return name.replace(/^University of /,'').replace(/ University$/,'')}

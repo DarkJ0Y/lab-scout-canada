@@ -1,5 +1,7 @@
 ﻿const hiringLabels={phd:'PhD positions advertised',conditional:'PhD with external funding',graduate:'Graduate recruitment',contact:'Inquiries welcome',unknown:'No opening verified'}
 const hiring={
+'Qiang Ye':['phd','Ye explicitly seeks PhD applicants. Email a CV and transcript. Verify whether he can supervise the post-bachelor route and discuss funding.'],
+'Frank Rudzicz':['contact','His faculty page mentions fellowships. Ask about doctoral openings in speech and healthcare AI.'],
 'Boyu Wang':['phd','Wang lists multiple PhD places. Apply to Western CS before emailing him. He is not taking thesis MSc students. His page mentions exceptional BSc applicants, while CS describes an MSc transfer. Confirm the entry route with admissions before paying.','https://sites.google.com/site/borriewang/open-positions'],
 'Zhou Wang':['phd','The IVC Lab prefers PhD applicants and describes financial support for admitted full-time students. Send one PDF with your CV and publications to Wang and apply through Waterloo in parallel.','https://ivc.uwaterloo.ca/'],
 'Christophe Grova':['phd','An undated lab notice lists EEG and multimodal imaging projects. Review continues until filled. Check availability before sending a CV, short statement and two reference letters.','https://www.multifunkim.com/_files/ugd/545873_3cdca03f1c6b4f1eaf12dac040a1b6e1.pdf?index=true'],
@@ -23,7 +25,7 @@ function hiringBadge(i){
 }
 function hiringPanel(i){
   const {status,note,url}=recruitment(i)
-  return `<h3>PhD recruitment</h3>${hiringBadge(i)}<p>${note}</p><small>Checked 20 Dec 2026 · Fall 2027 availability unconfirmed</small><a target="_blank" rel="noopener" href="${url}">${status==='unknown'?'Check faculty updates':'Recruitment source'} ↗</a><hr>`
+  return `<h3>PhD recruitment</h3>${hiringBadge(i)}<p>${note}</p><small>Checked ${people[i][0]===12?"21":"20"} Dec 2026 · Fall 2027 availability unconfirmed</small><a target="_blank" rel="noopener" href="${url}">${status==='unknown'?'Check faculty updates':'Recruitment source'} ↗</a><hr>`
 }
 const recruitmentFilter=document.createElement('select')
 recruitmentFilter.setAttribute('aria-label','PhD recruitment')

@@ -148,5 +148,20 @@
   "carleton-university",
   "https://graduate.carleton.ca/program/electrical-and-computer-engineering-masters-programs/",
   "https://sce.carleton.ca/faculty/rajan/"
+ ],
+ [
+  "dal",
+  "Dalhousie University",
+  "Halifax, NS",
+  "298",
+  "2027-04-01",
+  "PhD",
+  "Fall",
+  "Thomas Trappenberg",
+  "Computational neuroscience",
+  "Post-bachelor applicants should contact CS first. Prepare two academic recommendations, proposal, CV, transcript and writing sample.",
+  "dalhousie-university",
+  "https://apply.dal.ca/portal/program-explorer?cmd=details_page&program=PHD-CSCI",
+  "https://www.dal.ca/faculty/computerscience/faculty-staff/thomas-trappenberg.html"
  ]
 ]

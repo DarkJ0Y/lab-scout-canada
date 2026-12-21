@@ -18,16 +18,16 @@ section div{max-width:72%}section h1{font-size:clamp(28px,4vw,48px)}
 @media(max-width:730px){#list.profile{grid-template-columns:1fr}section div{max-width:100%}}
 </style>
 <header><div><span>◈</span> Lab Scout</div><button id=saved style="font-size:14px"></button></header><style>
-.tabs{margin:0 0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs{margin:0 0 18px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .tabs a{text-align:center;margin:0;padding:11px 2px;font-weight:600;font-size:14px}
 .tabs [aria-current]{background:#103f40;color:white}
-@media(max-width:560px){.tabs{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.tabs{grid-template-columns:1fr 1fr}}
 </style>
-<nav class=tabs aria-label="Main navigation"><a href="index.html#universities">Universities</a><a href="index.html#professors">Professors</a><a href="index.html#saved">Saved faculty</a><a href="programs.html">Program tracker</a></nav>
-<section><svg viewBox="0 0 550 200" preserveAspectRatio="xMaxYMax slice" aria-hidden=true><circle cx="413" cy="86" r="59" fill="#e4fb99"/><path fill="#559b89" d="M0 205L206 62 257 103 318 28 420 135 490 80 570 160V205"/><path fill="#d7f3e4" d="M269 88L318 28 377 90 325 62 317 79 306 64Z"/><path fill="#23756b" d="M0 205L181 105 317 167 512 58 560 95V210"/><path fill="#092f32" d="M0 205L210 148 332 187 550 109V205"/></svg><div><small>CANADA　 /　 2027 INTAKE</small><h1>PhD supervisor matches</h1>17 faculty leads · 10 universities · QS World 2027</div></section>
+<nav class=tabs aria-label="Main navigation"><a href="index.html#universities">Universities</a><a href="index.html#professors">Professors</a><a href="index.html#direct">BSc → PhD</a><a href="index.html#saved">Saved faculty</a><a href="programs.html">Program tracker</a></nav>
+<section><svg viewBox="0 0 550 200" preserveAspectRatio="xMaxYMax slice" aria-hidden=true><circle cx="413" cy="86" r="59" fill="#e4fb99"/><path fill="#559b89" d="M0 205L206 62 257 103 318 28 420 135 490 80 570 160V205"/><path fill="#d7f3e4" d="M269 88L318 28 377 90 325 62 317 79 306 64Z"/><path fill="#23756b" d="M0 205L181 105 317 167 512 58 560 95V210"/><path fill="#092f32" d="M0 205L210 148 332 187 550 109V205"/></svg><div><small>CANADA　 /　 2027 INTAKE</small><h1>PhD supervisor matches</h1>20 faculty leads · 11 universities · QS World 2027</div></section>
 <style>article{display:flex;flex-direction:column;cursor:auto}article>button{margin-top:auto}article h2{margin-top:10px}summary{cursor:pointer;font-weight:650}details{margin:16px 0}details p{max-width:850px}header a{font-size:14px;padding:8px}dialog a{overflow-wrap:anywhere}nav select{max-width:100%}article small{color:#536969}article em{align-self:start;margin-bottom:10px}</style>
-<details><summary>How matches are ranked</summary><p>Research fit comes first. EEG decoding and multimodal brain interfaces lead, followed by efficient vision, tracking and related biomedical work. The suggested projects are ideas for discussion. This is a curated sample. No lab vacancy, funding or admission is guaranteed.</p><p>For a bachelor’s applicant, choose Direct entry to see routes that explicitly mention admission from undergraduate study. Transfer requires joining a master’s program first. Ask admissions about international grade equivalency. Dates refer to the doctoral program only.</p></details>
-<nav><input type=search id=query aria-label=Search placeholder="Search faculty, university, research…"><select id=degree aria-label="Degree"><option value="">All leads</option><option value="PhD">PhD</option><option value="direct">PhD from BSc</option></select><select id=route aria-label="Admission pathway"><option value="">All pathways</option><option>Direct entry</option><option>Transfer</option><option>Master’s normally</option><option>Verify route</option></select><select id=topic aria-label=Research><option value="">All research</option><option>EEG</option><option>Vision</option><option>Biomedical</option></select></nav>
+<details><summary>How matches are ranked</summary><p>Research fit comes first. EEG decoding and multimodal brain interfaces lead, followed by efficient vision, tracking and related biomedical work. The suggested projects are ideas for discussion. This is a curated sample. No lab vacancy, funding or admission is guaranteed.</p><p>For a bachelor’s applicant, use PhD from BSc for screened leads. Direct entry also includes programs with country restrictions. Transfer requires joining a master’s program first. Ask admissions about international grade equivalency. Dates refer to the doctoral program only.</p></details>
+<nav><input type=search id=query aria-label=Search placeholder="Search faculty, university, research…"><select id=degree aria-label="Degree"><option value="">All leads</option><option value="PhD">PhD</option><option value="direct">PhD from BSc</option></select><select id=route aria-label="Admission pathway"><option value="">All pathways</option><option>Direct entry</option><option>Transfer</option><option>Master’s normally</option><option>Verify route</option></select><select id=topic aria-label=Research><option value="">All research</option><option>EEG</option><option>Vision</option><option>Biomedical</option><option>Systems</option></select></nav>
 <div id=crumb></div><p id=statusLine></p><main id=list></main>
 <footer>Reviewed 20 Dec 2026 · Shortlist stored in this browser · Check current requirements before applying.</footer>
 <link rel=stylesheet href="timeline.css"><script src="timeline.js"></script><script src=data.js></script><script src=mentors.js></script><style>
@@ -36,6 +36,7 @@ section div{max-width:72%}section h1{font-size:clamp(28px,4vw,48px)}
 .hiring.conditional{background:#fff1cc;color:#765000}
 .hiring.graduate,.hiring.contact{color:#224f81;background:#e8f2fc}
 </style>
-<script src=recruiting.js></script><script src=explore.js></script></html>
+<script src=recruiting.js></script><script src=eligibility.js></script><script src=explore.js></script></html>
+
 
 

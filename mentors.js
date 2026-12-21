@@ -12,14 +12,14 @@
   "Electrical & Computer Engineering",
   "Direct entry",
   "Exceptional applicants with a relevant bachelor’s equivalent to 83% may be considered. Ask how your transcript is assessed.",
-  "",
+  "1 Feb · annual",
   "https://uwaterloo.ca/electrical-computer-engineering/doctor-philosophy-phd"
  ],
  [
   "mcmaster",
   "Electrical & Computer Engineering",
-  "Direct entry",
-  "Department describes a bachelor’s entry route with six graduate half courses. Confirm selection criteria and supervisor support.",
+  "Master’s normally",
+  "The admission list requires a related master’s and B+. Course rules mention direct entry but do not establish that applications from BSc holders are accepted. Obtain written confirmation.",
   "",
   "https://www.eng.mcmaster.ca/ece/degree-options/electrical-and-computer-engineering-phd/"
  ],
@@ -42,9 +42,9 @@
  [
   "umanitoba",
   "Electrical & Computer Engineering",
-  "Master’s normally",
-  "Normally an MSc in electrical or computer engineering, recommended 3.5 GPA. Written supervisor agreement needed.",
-  "",
+  "Direct entry",
+  "Exceptional route only. Section 7.1.2 requires an honours-equivalent degree, special departmental recommendation and grades well above 3.0 over the last 60 credits. Obtain supervisor agreement.",
+  "15 Jan · annual",
   "https://umanitoba.ca/graduate-studies/admissions/programs-of-study/electrical-and-computer-engineering-phd"
  ],
  [
@@ -94,6 +94,14 @@
   "Outside ECE. Confirm the current doctoral program, prerequisites and supervision with the lab.",
   "",
   "https://www.uvic.ca/health/exercise/about/contact/faculty/krigolson-olav.php"
+ ],
+ [
+  "dal",
+  "Computer Science",
+  "Direct entry",
+  "The post-bachelor route considers outstanding four-year graduates with strong research potential. The general floor is B (3.0/4.3) over 60 credits. Ask for review of EEE preparation against the third-year CS core and the treatment of repeated courses.",
+  "1 Apr 2027",
+  "https://www.dal.ca/faculty/computerscience/graduate-programs/grad-handbook/admission-requirements.html"
  ]
 ]
 const people=[
@@ -232,5 +240,30 @@ const people=[
   "Auditory modelling",
   "Investigate how auditory features relate to brain responses. This would require a move from visual to auditory decoding.",
   "https://www.eng.mcmaster.ca/ece/faculty/dr-ian-bruce/"
+ ],
+ [
+  12,
+  "Thomas Trappenberg",
+  "Biomedical",
+  "Computational neuroscience and machine learning",
+  "Test whether neural network representations predict time-resolved EEG responses to visual stimuli.",
+  "https://www.dal.ca/faculty/computerscience/faculty-staff/thomas-trappenberg.html"
+ ],
+ [
+  12,
+  "Frank Rudzicz",
+  "Biomedical",
+  "Speech, language and explainable AI for healthcare",
+  "Compare audio and language representations for interpretable health prediction under missing modalities.",
+  "https://www.dal.ca/faculty/computerscience/faculty-staff/Frank-Rudzicz.html"
+ ],
+ [
+  12,
+  "Qiang Ye",
+  "Systems",
+  "Machine learning and mobile wireless networks",
+  "Evaluate adaptive transmission of drone detections over bandwidth-limited wireless links. Ask whether this fits his current projects.",
+  "https://web.cs.dal.ca/~qye/index.htm"
  ]
 ]
+
